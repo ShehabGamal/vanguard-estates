@@ -1,0 +1,66 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/",
+  "preferredVersions": {
+    "php": "8.2",
+    "wp": "latest"
+  },
+  "steps": [
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "blogname": "Vanguard Luxury Estates Directory",
+        "blogdescription": "CPT + Taxonomies + REST API + Elementor Widget"
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "elementor"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "git:directory",
+        "url": "https://github.com/ShehabGamal/vanguard-estates",
+        "ref": "HEAD",
+        "path": "wp-content/plugins/vanguard-estates-cpt"
+      },
+      "options": {
+        "activate": true,
+        "targetFolderName": "vanguard-estates-cpt"
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "git:directory",
+        "url": "https://github.com/ShehabGamal/vanguard-estates",
+        "ref": "HEAD",
+        "path": "wp-content/plugins/portfolio-elementor-widgets"
+      },
+      "options": {
+        "activate": true,
+        "targetFolderName": "portfolio-elementor-widgets"
+      }
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "git:directory",
+        "url": "https://github.com/ShehabGamal/vanguard-estates",
+        "ref": "HEAD",
+        "path": "wp-content/themes/vanguard-estates"
+      },
+      "options": {
+        "activate": true,
+        "targetFolderName": "vanguard-estates"
+      }
+    }
+  ]
+}
